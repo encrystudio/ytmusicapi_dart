@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.0-rc.3
+
+- Fixed missing empty list check in `parseChannelContents`
+
 ## 3.0.0-rc.2
 
 - Fixed missing `null` check in `parseChannelContents`

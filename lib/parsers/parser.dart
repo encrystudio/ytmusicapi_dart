@@ -101,9 +101,12 @@ class Parser {
         (artistMap['shows'] as JsonMap?)?['browseId'] as String?;
     artist.videosBrowseId =
         (artistMap['videos'] as JsonMap?)?['browseId'] as String?;
-    artist.videosResults = List<YtVideo>.from(
-      (artistMap['videos'] as JsonMap)['results'] as List,
-    );
+    artist.videosResults =
+        (artistMap['videos'] as JsonMap?)?['results'] is List
+            ? List<YtVideo>.from(
+              (artistMap['videos'] as JsonMap)['results'] as List,
+            )
+            : [];
     artist.playlistsBrowseId =
         (artistMap['playlists'] as JsonMap?)?['browseId'] as String?;
     artist.relatedBrowseId =
