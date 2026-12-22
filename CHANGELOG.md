@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0-rc.2
+
+- Fixed missing `null` check in `parseChannelContents`
+- Updated dependencies
+
 ## 3.0.0-rc.1
 
 - Added `YtAlbumType`, `YtPlaylistType`, `YtObjectType`, `YtResultType`, and `SongRunsItemType` enums (including `fromName` / `tryFromName` helpers) in `lib/enums.dart`.
