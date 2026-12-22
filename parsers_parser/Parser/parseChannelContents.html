@@ -153,9 +153,12 @@
       (artistMap[&#39;shows&#39;] as JsonMap?)?[&#39;browseId&#39;] as String?;
   artist.videosBrowseId =
       (artistMap[&#39;videos&#39;] as JsonMap?)?[&#39;browseId&#39;] as String?;
-  artist.videosResults = List&lt;YtVideo&gt;.from(
-    (artistMap[&#39;videos&#39;] as JsonMap)[&#39;results&#39;] as List,
-  );
+  artist.videosResults =
+      (artistMap[&#39;videos&#39;] as JsonMap?)?[&#39;results&#39;] is List
+          ? List&lt;YtVideo&gt;.from(
+            (artistMap[&#39;videos&#39;] as JsonMap)[&#39;results&#39;] as List,
+          )
+          : [];
   artist.playlistsBrowseId =
       (artistMap[&#39;playlists&#39;] as JsonMap?)?[&#39;browseId&#39;] as String?;
   artist.relatedBrowseId =
@@ -198,7 +201,7 @@
 <footer>
   <span class="no-break">
     ytmusicapi_dart
-      3.0.0-rc.2
+      3.0.0-rc.3
   </span>
   
 </footer>
